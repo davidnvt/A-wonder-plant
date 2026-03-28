@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Wonder Plant | IELTS Academic Reading & Vocabulary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.8rem; } /* slightly reduced base */
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.4rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 9px; height: 9px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.72rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.8rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.68rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.82rem; line-height: 1.55; color: #1f2f3c; margin-bottom: 1rem; text-align: justify; } /* reduced from 0.9rem */
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.7rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 10px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.6rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 20px; padding: 0.9rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .opt { display: block; width: 100%; text-align: left; padding: 8px 14px; margin: 5px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 50px; font-weight: 500; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.7rem; background: #f2f6f9; border-radius: 18px; padding: 8px 12px; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; font-size: 0.7rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 6px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.75rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 4px 12px; cursor: pointer; font-size: 0.65rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 6px 12px; margin-bottom: 16px; text-align: center; font-size: 0.75rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 6px 10px; border-radius: 16px; }
+        .match-row-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 90px; font-size: 0.75rem; color: #1e5f7a; }
+        .match-select { flex: 1; padding: 6px 10px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.7rem; cursor: pointer; }
+        .match-detail { margin-top: 6px; padding: 6px 8px; background: #eef2f9; border-radius: 12px; font-size: 0.65rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 6px 18px; border-radius: 40px; margin-top: 8px; cursor: pointer; font-weight: 600; font-size: 0.7rem; transition: 0.2s; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-leaf"></i> A Wonder Plant</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE: A WONDER PLANT with all requested vocabulary highlighted -->
+        <p><strong>A.</strong> Every year, during the rainy season, the mountain gorillas of central Africa <span class="v b2" data-word="migrate" data-level="b2">migrate</span> to the lower slopes of the Virunga Mountains to <span class="v b1" data-word="graze" data-level="b1">graze</span> on bamboo. For the 650 or so that remain in the wild, it's a <span class="v b2" data-word="vital" data-level="b2">vital</span> food source. Without it, says Lan Redmond, chairman of the Ape Alliance, their chances of <span class="v b2" data-word="survival" data-level="b2">survival</span> would be reduced significantly. Gorillas aren't the only local <span class="v b2" data-word="keen on" data-level="b2">keen on</span> bamboo. For the people who live close to the Virungas, it's a <span class="v b2" data-word="valuable" data-level="b2">valuable</span> and <span class="v b2" data-word="versatile" data-level="b2">versatile</span> raw material. But in the past 100 years or so, resources have come under increasing pressure as populations have <span class="v b2" data-word="exploded" data-level="b2">exploded</span> and large areas of bamboo forest have been cleared to <span class="v b2" data-word="make way for" data-level="b2">make way for</span> commercial <span class="v b2" data-word="plantations" data-level="b2">plantations</span>. Sadly, this isn't an <span class="v b2" data-word="isolated" data-level="b2">isolated</span> story. All over the world, the <span class="v b2" data-word="ranges" data-level="b2">ranges</span> of many bamboo species appear to be <span class="v b2" data-word="shrinking" data-level="b2">shrinking</span>, <span class="v b2" data-word="endangering" data-level="b2">endangering</span> the people and animals that depend upon them.</p>
+        <p><strong>B.</strong> Despite bamboo's importance, we know surprisingly little about it. A recent report published by the UN Environment Programme (UNEP) and the International Network for Bamboo and Rattan (INBAR) has revealed just how profound our <span class="v b2" data-word="ignorance" data-level="b2">ignorance</span> of global bamboo resources is, particularly in relation to <span class="v b2" data-word="conservation" data-level="b2">conservation</span>. There are almost 1,600 recognised species of bamboo, but the report concentrated on the 1,200 or so woody <span class="v b2" data-word="varieties" data-level="b2">varieties</span> <span class="v b2" data-word="distinguished" data-level="b2">distinguished</span> by the strong <span class="v b1" data-word="stems" data-level="b1">stems</span>, or ‘culms’, that most people associate with this <span class="v b2" data-word="versatile" data-level="b2">versatile</span> plant. Of these, only 38 ‘priority species’ <span class="v b2" data-word="identified" data-level="b2">identified</span> for their commercial value have been the subject of any real scientific research to date. This problem isn't <span class="v b2" data-word="confined" data-level="b2">confined</span> to bamboo. Compared to the work <span class="v b2" data-word="carried out" data-level="b2">carried out</span> on animals, the science of <span class="v b2" data-word="assessing" data-level="b2">assessing</span> the conservation <span class="v b2" data-word="status" data-level="b2">status</span> of plants is still in its <span class="v c1" data-word="infancy" data-level="c1">infancy</span>.</p>
+        <p><strong>C.</strong> Bamboo tends to grow in ‘stands’ (or groups) made up of individual plants that grow from roots known as <span class="v c1" data-word="rhizomes" data-level="c1">rhizomes</span>. It is the world's fastest-growing woody plant and some species grow over a metre in one day. But the plant's <span class="v b2" data-word="ecological" data-level="b2">ecological</span> role <span class="v b2" data-word="extends" data-level="b2">extends</span> beyond providing food for wildlife. Its <span class="v c1" data-word="rhizome" data-level="c1">rhizome</span> systems, which lie in the top layers of the soil, are crucial in preventing soil <span class="v b2" data-word="erosion" data-level="b2">erosion</span>. And there is growing evidence that bamboo plays an important part in <span class="v b2" data-word="determining" data-level="b2">determining</span> forest structure and <span class="v b2" data-word="dynamics" data-level="b2">dynamics</span>. 'Bamboo's pattern of <span class="v c1" data-word="mass flowering" data-level="c1">mass flowering</span> and mass death leaves behind large areas of dry <span class="v c1" data-word="biomass" data-level="c1">biomass</span> that attract wildfire,’ says Kapos. "When these burn, they create patches of open ground far bigger than would be left by a fallen tree. Patchiness helps to <span class="v b2" data-word="preserve diversity" data-level="b2">preserve diversity</span> because certain plant species do better during the early stages of <span class="v c1" data-word="regeneration" data-level="c1">regeneration</span> when there are gaps in the <span class="v b2" data-word="canopy" data-level="b2">canopy</span>.”</p>
+        <p><strong>D.</strong> However, bamboo's most immediate <span class="v b2" data-word="significance" data-level="b2">significance</span> lies in its economic value. Many countries, particularly in Asia, <span class="v b2" data-word="are involved in" data-level="b2">are involved in</span> the trade of bamboo products. Modern processing techniques mean it can be used in a variety of ways, for example as flooring and <span class="v c1" data-word="laminates" data-level="c1">laminates</span>. Traditionally it is used in construction, but one of the fastest growing bamboo products is paper - 25 per cent of paper produced in India is made from bamboo fibre. Of course, bamboo's main function has always been in <span class="v b2" data-word="domestic" data-level="b2">domestic</span> applications, and as a locally traded product it is worth about US $4.5 billion <span class="v b2" data-word="annually" data-level="b2">annually</span>. Bamboo is often the only readily available <span class="v b1" data-word="raw" data-level="b1">raw</span> material for people in many developing countries. "Bamboo can be <span class="v b2" data-word="harvested" data-level="b2">harvested</span> from forest areas or grown quickly elsewhere, and then converted simply without expensive machinery or factories", he says. "In this way, it contributes substantially to poverty <span class="v c1" data-word="alleviation" data-level="c1">alleviation</span>.”</p>
+        <p><strong>E.</strong> Keen <span class="v c1" data-word="horticulturists" data-level="c1">horticulturists</span> will <span class="v b2" data-word="spot" data-level="b2">spot</span> an <span class="v b2" data-word="apparent" data-level="b2">apparent</span> <span class="v b2" data-word="contradiction" data-level="b2">contradiction</span> in the worrying picture painted by the UNEP-INBAR report. Those in the West who've followed the recent <span class="v c1" data-word="vogue" data-level="c1">vogue</span> for <span class="v b2" data-word="cultivating" data-level="b2">cultivating</span> <span class="v c1" data-word="exotic" data-level="c1">exotic</span> species in their gardens will point out that, if it isn't kept <span class="v b2" data-word="in check" data-level="b2">in check</span>, bamboo can cause real problems. “In a lot of places, the people who live with bamboo don't <span class="v b2" data-word="perceive" data-level="b2">perceive</span> it as being under threat in any way." says Kapos. “In fact, a lot of bamboo species are very <span class="v c1" data-word="invasive" data-level="c1">invasive</span> if they've been introduced.” So why are so many species endangered? There are two separate issues here, says Ray Townsend, <span class="v c2" data-word="arboretum" data-level="c2">arboretum</span> manager at the Royal Botanic Gardens. “Some plants are threatened because they can't survive in the <span class="v b2" data-word="habitat" data-level="b2">habitat</span> – they aren’t strong enough or there aren’t enough of them, perhaps. But bamboo can take care of itself – it’s strong enough to survive if left alone. What is under threat is its habitat. When forest goes, it's converted into something else: then there isn't anywhere for forest plants such as bamboo to grow.”</p>
+        <p><strong>F.</strong> Around the world, bamboo species are routinely protected as part of forest <span class="v b2" data-word="ecosystem" data-level="b2">ecosystem</span> in national parks and <span class="v b2" data-word="reserves" data-level="b2">reserves</span>, but there is next to nothing that protects bamboo in the wild for its own sake. The UNEP-INBAR report will help <span class="v b2" data-word="conservationists" data-level="b2">conservationists</span> to establish effective measures aimed at protecting valuable wild bamboo species. Townsend, too, sees the UNEP-INBAR report as an important step forward in promoting the cause of bamboo conservation. ‘Until now, bamboo has been perceived as a second-class plant. When you talk about places like the Amazon, everyone always thinks about hardwoods. Of course, these are <span class="v b2" data-word="significant" data-level="b2">significant</span> but there's a tendency to <span class="v b2" data-word="overlook" data-level="b2">overlook</span> the plants they are associated with, which are often bamboo species.”</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word / Phrase</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 45</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.3rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> Vocabulary & Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= ENHANCED VOCABULARY (including all requested terms) =======================
+    const vocabulary = [
+        { w: "migrate", lvl: "b2", en: "move from one region to another", vn: "Di cư", syn: "relocate, move", ipa: "/maɪˈɡreɪt/" },
+        { w: "graze", lvl: "b1", en: "feed on grass or plants", vn: "Gặm cỏ, ăn cỏ", syn: "feed, browse", ipa: "/ɡreɪz/" },
+        { w: "vital", lvl: "b2", en: "absolutely necessary", vn: "Quan trọng, thiết yếu", syn: "essential, crucial", ipa: "/ˈvaɪ.təl/" },
+        { w: "survival", lvl: "b2", en: "state of continuing to live", vn: "Sự sống còn", syn: "existence, endurance", ipa: "/səˈvaɪ.vəl/" },
+        { w: "keen on", lvl: "b2", en: "very interested or enthusiastic about", vn: "Quan tâm, thích thú", syn: "fond of, enthusiastic about", ipa: "/kiːn ɒn/" },
+        { w: "valuable", lvl: "b2", en: "worth a lot of money", vn: "Có giá trị", syn: "precious, prized", ipa: "/ˈvæl.jə.bəl/" },
+        { w: "versatile", lvl: "b2", en: "able to adapt or be used for many purposes", vn: "Đa năng", syn: "adaptable, multipurpose", ipa: "/ˈvɜː.sə.taɪl/" },
+        { w: "exploded", lvl: "b2", en: "increased suddenly and rapidly", vn: "Bùng nổ", syn: "soared, mushroomed", ipa: "/ɪkˈspləʊ.dɪd/" },
+        { w: "make way for", lvl: "b2", en: "allow space for something else", vn: "Nhường chỗ cho", syn: "clear the way for, accommodate", ipa: "/meɪk weɪ fɔːr/" },
+        { w: "plantations", lvl: "b2", en: "large areas of land where crops are grown", vn: "Đồn điền", syn: "estates, farms", ipa: "/plænˈteɪ.ʃənz/" },
+        { w: "isolated", lvl: "b2", en: "alone or separated", vn: "Biệt lập", syn: "remote, secluded", ipa: "/ˈaɪ.sə.leɪ.tɪd/" },
+        { w: "ranges", lvl: "b2", en: "areas where a species lives", vn: "Phạm vi phân bố", syn: "habitats, distributions", ipa: "/ˈreɪn.dʒɪz/" },
+        { w: "shrinking", lvl: "b2", en: "becoming smaller", vn: "Thu hẹp", syn: "contracting, reducing", ipa: "/ˈʃrɪŋ.kɪŋ/" },
+        { w: "endangering", lvl: "b2", en: "putting at risk", vn: "Gây nguy hiểm", syn: "threatening, jeopardizing", ipa: "/ɪnˈdeɪn.dʒə.rɪŋ/" },
+        { w: "ignorance", lvl: "b2", en: "lack of knowledge", vn: "Sự thiếu hiểu biết", syn: "unawareness, unfamiliarity", ipa: "/ˈɪɡ.nər.əns/" },
+        { w: "conservation", lvl: "b2", en: "protection of nature", vn: "Bảo tồn", syn: "preservation, safeguarding", ipa: "/ˌkɒn.səˈveɪ.ʃən/" },
+        { w: "varieties", lvl: "b2", en: "different types or forms", vn: "Các loại, giống", syn: "types, sorts, kinds", ipa: "/vəˈraɪ.ə.tiz/" },
+        { w: "distinguished", lvl: "b2", en: "recognized as different", vn: "Phân biệt", syn: "differentiated, identified", ipa: "/dɪˈstɪŋ.ɡwɪʃt/" },
+        { w: "stems", lvl: "b1", en: "main stalks of plants", vn: "Thân cây", syn: "stalks, trunks", ipa: "/stemz/" },
+        { w: "identified", lvl: "b2", en: "recognized or discovered", vn: "Xác định", syn: "detected, pinpointed", ipa: "/aɪˈden.tɪ.faɪd/" },
+        { w: "confined", lvl: "b2", en: "restricted to an area", vn: "Giới hạn", syn: "limited, restricted", ipa: "/kənˈfaɪnd/" },
+        { w: "carried out", lvl: "b2", en: "performed or conducted", vn: "Thực hiện, tiến hành", syn: "executed, conducted", ipa: "/ˈkær.i.d aʊt/" },
+        { w: "assessing", lvl: "b2", en: "evaluating or estimating", vn: "Đánh giá", syn: "evaluating, judging", ipa: "/əˈses.ɪŋ/" },
+        { w: "status", lvl: "b2", en: "condition or situation", vn: "Tình trạng", syn: "state, standing", ipa: "/ˈsteɪ.təs/" },
+        { w: "infancy", lvl: "c1", en: "early stage of development", vn: "Giai đoạn sơ khai", syn: "beginnings, early stage", ipa: "/ˈɪn.fən.si/" },
+        { w: "rhizomes", lvl: "c1", en: "underground plant stems", vn: "Thân rễ", syn: "rootstalks, rootstocks", ipa: "/ˈraɪ.zəʊmz/" },
+        { w: "ecological", lvl: "b2", en: "relating to environment", vn: "Thuộc sinh thái", syn: "environmental, natural", ipa: "/ˌiː.kəˈlɒdʒ.ɪ.kəl/" },
+        { w: "extends", lvl: "b2", en: "reaches or continues", vn: "Mở rộng, kéo dài", syn: "expands, stretches", ipa: "/ɪkˈstendz/" },
+        { w: "erosion", lvl: "b2", en: "gradual wearing away", vn: "Xói mòn", syn: "corrosion, deterioration", ipa: "/ɪˈrəʊ.ʒən/" },
+        { w: "determining", lvl: "b2", en: "deciding or controlling", vn: "Xác định, quyết định", syn: "establishing, influencing", ipa: "/dɪˈtɜː.mɪ.nɪŋ/" },
+        { w: "dynamics", lvl: "b2", en: "forces producing change", vn: "Động lực", syn: "motion, activity", ipa: "/daɪˈnæm.ɪks/" },
+        { w: "mass flowering", lvl: "c1", en: "simultaneous flowering of many plants", vn: "Ra hoa hàng loạt", syn: "synchronous blooming", ipa: "/mæs ˈflaʊ.ə.rɪŋ/" },
+        { w: "biomass", lvl: "c1", en: "organic matter used as fuel", vn: "Sinh khối", syn: "organic material, biofuel", ipa: "/ˈbaɪ.əʊ.mæs/" },
+        { w: "preserve diversity", lvl: "b2", en: "maintain variety of species", vn: "Bảo tồn đa dạng", syn: "protect variety, safeguard biodiversity", ipa: "/prɪˈzɜːv daɪˈvɜː.sə.ti/" },
+        { w: "regeneration", lvl: "c1", en: "regrowth or renewal", vn: "Tái sinh", syn: "renewal, restoration", ipa: "/rɪˌdʒen.əˈreɪ.ʃən/" },
+        { w: "canopy", lvl: "b2", en: "uppermost layer of forest", vn: "Tán cây", syn: "cover, foliage layer", ipa: "/ˈkæn.ə.pi/" },
+        { w: "significance", lvl: "b2", en: "importance", vn: "Tầm quan trọng", syn: "meaning, consequence", ipa: "/sɪɡˈnɪf.ɪ.kəns/" },
+        { w: "are involved in", lvl: "b2", en: "participate or take part in", vn: "Tham gia vào", syn: "engaged in, participate in", ipa: "/ɑːr ɪnˈvɒlvd ɪn/" },
+        { w: "laminates", lvl: "c1", en: "layered materials", vn: "Vật liệu ép lớp", syn: "layered sheets, veneers", ipa: "/ˈlæm.ɪ.nəts/" },
+        { w: "domestic", lvl: "b2", en: "relating to home or household", vn: "Gia dụng", syn: "household, home", ipa: "/dəˈmes.tɪk/" },
+        { w: "annually", lvl: "b2", en: "yearly", vn: "Hàng năm", syn: "yearly, per annum", ipa: "/ˈæn.ju.ə.li/" },
+        { w: "raw", lvl: "b1", en: "unprocessed, natural state", vn: "Thô, chưa qua chế biến", syn: "unrefined, crude", ipa: "/rɔː/" },
+        { w: "harvested", lvl: "b2", en: "gathered or collected", vn: "Thu hoạch", syn: "collected, reaped", ipa: "/ˈhɑː.vɪ.stɪd/" },
+        { w: "alleviation", lvl: "c1", en: "reduction of suffering", vn: "Giảm nhẹ", syn: "relief, easing", ipa: "/əˌliː.viˈeɪ.ʃən/" },
+        { w: "horticulturists", lvl: "c1", en: "garden experts", vn: "Chuyên gia làm vườn", syn: "gardeners, cultivators", ipa: "/ˌhɔː.tɪˈkʌl.tʃər.ɪsts/" },
+        { w: "spot", lvl: "b2", en: "notice or see", vn: "Nhận ra, phát hiện", syn: "notice, detect", ipa: "/spɒt/" },
+        { w: "apparent", lvl: "b2", en: "clearly visible or understood", vn: "Rõ ràng", syn: "obvious, evident", ipa: "/əˈpær.ənt/" },
+        { w: "contradiction", lvl: "b2", en: "opposing statement", vn: "Mâu thuẫn", syn: "conflict, inconsistency", ipa: "/ˌkɒn.trəˈdɪk.ʃən/" },
+        { w: "vogue", lvl: "c1", en: "current fashion or trend", vn: "Mốt, xu hướng", syn: "trend, fashion", ipa: "/vəʊɡ/" },
+        { w: "cultivating", lvl: "b2", en: "growing plants or developing", vn: "Trồng trọt, nuôi dưỡng", syn: "growing, farming", ipa: "/ˈkʌl.tɪ.veɪ.tɪŋ/" },
+        { w: "exotic", lvl: "c1", en: "foreign, unusual", vn: "Kỳ lạ, ngoại lai", syn: "alien, unfamiliar", ipa: "/ɪɡˈzɒt.ɪk/" },
+        { w: "in check", lvl: "b2", en: "under control", vn: "Kiểm soát", syn: "controlled, restrained", ipa: "/ɪn tʃek/" },
+        { w: "perceive", lvl: "b2", en: "become aware of", vn: "Nhận thức", syn: "notice, observe", ipa: "/pəˈsiːv/" },
+        { w: "invasive", lvl: "c1", en: "spreading aggressively", vn: "Xâm lấn", syn: "aggressive, encroaching", ipa: "/ɪnˈveɪ.sɪv/" },
+        { w: "arboretum", lvl: "c2", en: "botanical garden for trees", vn: "Vườn ươm cây", syn: "tree museum, botanical garden", ipa: "/ˌɑː.bəˈriː.təm/" },
+        { w: "habitat", lvl: "b2", en: "natural home", vn: "Môi trường sống", syn: "environment, dwelling", ipa: "/ˈhæb.ɪ.tæt/" },
+        { w: "ecosystem", lvl: "b2", en: "biological community", vn: "Hệ sinh thái", syn: "environment, biome", ipa: "/ˈiː.kəʊ.sɪs.təm/" },
+        { w: "reserves", lvl: "b2", en: "protected areas", vn: "Khu bảo tồn", syn: "sanctuaries, parks", ipa: "/rɪˈzɜːvz/" },
+        { w: "conservationists", lvl: "b2", en: "people who protect nature", vn: "Nhà bảo tồn", syn: "environmentalists, preservers", ipa: "/ˌkɒn.səˈveɪ.ʃən.ɪsts/" },
+        { w: "significant", lvl: "b2", en: "important", vn: "Đáng kể", syn: "notable, substantial", ipa: "/sɪɡˈnɪf.ɪ.kənt/" },
+        { w: "overlook", lvl: "b2", en: "fail to notice", vn: "Bỏ qua", syn: "miss, neglect", ipa: "/ˌəʊ.vəˈlʊk/" }
+    ];
+
+    // Build vocab table
+    const tbody = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip with synonyms
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        } else {
+            return `<b>🔍 ${wordKey}</b><br>Meaning: (not found)`;
+        }
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ---------- QUIZ (unchanged, based on bamboo vocabulary) ----------
+    const part1_def = [
+        { q: "What does 'vital' mean?", correct: "Absolutely necessary", opts: ["Optional","Absolutely necessary","Unimportant","Minor"] },
+        { q: "Which word means 'able to be used for many purposes'?", correct: "Versatile", opts: ["Valuable","Versatile","Vital","Isolated"] },
+        { q: "'Erosion' refers to:", correct: "Gradual wearing away of soil", opts: ["Soil formation","Gradual wearing away of soil","Plant growth","Water collection"] },
+        { q: "'Conservation' is:", correct: "Protection of nature", opts: ["Destruction","Protection of nature","Pollution","Commercial use"] },
+        { q: "'Perceive' means:", correct: "Become aware of", opts: ["Ignore","Become aware of","Forget","Reject"] },
+        { q: "'Alleviation' is best defined as:", correct: "Relief or reduction", opts: ["Worsening","Relief or reduction","Creation","Delay"] }
+    ];
+    const part2_fill = [
+        { q: "Every year gorillas _______ to lower slopes to find bamboo.", correct: "migrate", opts: ["stay","migrate","hibernate","feed"] },
+        { q: "Bamboo is a _______ raw material used for many purposes.", correct: "versatile", opts: ["fragile","versatile","expensive","rare"] },
+        { q: "Deforestation is _______ many wildlife species.", correct: "endangering", opts: ["saving","endangering","protecting","ignoring"] },
+        { q: "We have profound _______ about bamboo resources.", correct: "ignorance", opts: ["knowledge","ignorance","awareness","expertise"] },
+        { q: "Rhizome systems prevent soil _______ .", correct: "erosion", opts: ["erosion","fertility","growth","compaction"] },
+        { q: "Patchiness helps forest _______ after fires.", correct: "regeneration", opts: ["destruction","regeneration","logging","erosion"] },
+        { q: "Bamboo contributes to poverty _______ in developing nations.", correct: "alleviation", opts: ["increase","alleviation","creation","ignorance"] },
+        { q: "Some bamboo species become _______ if not controlled.", correct: "invasive", opts: ["native","invasive","gentle","slow"] },
+        { q: "We must not _______ the ecological role of bamboo.", correct: "overlook", opts: ["highlight","overlook","celebrate","protect"] }
+    ];
+    const matchingPairs = [
+        { word: "migrate", definition: "move seasonally" }, { word: "vital", definition: "essential" }, { word: "versatile", definition: "multipurpose" },
+        { word: "conservation", definition: "protection" }, { word: "erosion", definition: "gradual wearing" }, { word: "regeneration", definition: "renewal" },
+        { word: "canopy", definition: "forest upper layer" }, { word: "habitat", definition: "natural home" }, { word: "ecosystem", definition: "biological community" }
+    ];
+    const part4_phrases = [
+        { q: "‘In its infancy’ means:", correct: "At an early stage", opts: ["Fully developed","At an early stage","Mature","Declining"] },
+        { q: "‘Kept in check’ means:", correct: "Controlled", opts: ["Ignored","Controlled","Encouraged","Released"] }
+    ];
+
+    let part1Items = part1_def.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part2Items = part2_fill.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part4Items = part4_phrases.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let matchingSelections = new Array(matchingPairs.length).fill("");
+    let matchingSubmitted = false, matchingScore = 0, mcqCorrect = 0;
+    let totalMCQs = part1_def.length + part2_fill.length + part4_phrases.length;
+    let totalPossible = totalMCQs + matchingPairs.length;
+
+    function formatVocabDetails(word) { 
+        const info = vocabulary.find(v => v.w.toLowerCase() === word.toLowerCase()) || { en: word, vn: "", syn: "—", ipa: "—" }; 
+        return `<div style="margin-top:6px; border-top:1px solid #e2e9f0; padding-top:6px;"><strong>📖 ${word}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`; 
+    }
+    function handleMCQ(item, selected, btn, card, expDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; } 
+        else { 
+            btn.classList.add('wrong'); 
+            card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); }); 
+        }
+        card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) { explanationHtml += `<div style="margin-top:10px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`; }
+        expDiv.innerHTML = explanationHtml;
+        expDiv.style.display = 'block';
+        updateTotalScore();
+    }
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        function renderMCQSection(title, items, startNum) {
+            const titleDiv = document.createElement('div'); titleDiv.className = 'section-title'; titleDiv.innerHTML = `<i class="fas fa-list-ul"></i> ${title}`; container.appendChild(titleDiv);
+            items.forEach((item, idx) => {
+                const card = document.createElement('div'); card.className = 'quiz-card';
+                const qP = document.createElement('p'); qP.style.fontWeight = "600"; qP.style.fontSize = "0.8rem"; qP.innerHTML = `<b>${startNum + idx}. ${item.q}</b>`; card.appendChild(qP);
+                const optsDiv = document.createElement('div'); const expDiv = document.createElement('div'); expDiv.className = 'explanation';
+                item.opts.forEach(opt => {
+                    const btn = document.createElement('button'); btn.className = 'opt'; btn.innerText = opt;
+                    btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv);
+                    optsDiv.appendChild(btn);
+                });
+                card.appendChild(optsDiv); card.appendChild(expDiv); container.appendChild(card);
+            });
+        }
+        renderMCQSection("🧠 PART 1: Multiple Choice (Definition)", part1Items, 1);
+        renderMCQSection("✍️ PART 2: Fill in the Blank", part2Items, part1Items.length+1);
+        const matchTitle = document.createElement('div'); matchTitle.className = 'section-title'; matchTitle.innerHTML = `<i class="fas fa-puzzle-piece"></i> 🔗 PART 3: Matching (Synonyms/Definitions)`; container.appendChild(matchTitle);
+        const matchCard = document.createElement('div'); matchCard.className = 'quiz-card'; const grid = document.createElement('div'); grid.className = 'matching-grid';
+        const shuffledMatches = [...matchingPairs];
+        for (let i = shuffledMatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledMatches[i], shuffledMatches[j]] = [shuffledMatches[j], shuffledMatches[i]]; }
+        shuffledMatches.forEach((pair) => {
+            const originalIndex = matchingPairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row';
+            const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word'; wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select';
+            select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            matchingPairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (matchingSubmitted) select.disabled = true;
+            if (matchingSelections[originalIndex]) select.value = matchingSelections[originalIndex];
+            select.addEventListener('change', (e) => { if (!matchingSubmitted) matchingSelections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv); grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button'); submitBtn.innerText = matchingSubmitted ? "✔ Matching Completed" : "Submit Matching"; submitBtn.className = 'matching-submit';
+        if (matchingSubmitted) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (matchingSubmitted) return;
+            matchingSubmitted = true; matchingScore = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select'); const selectedDef = select.value; const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = matchingPairs.find(p => p.word === wordSpan); const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = vocabulary.find(v => v.w.toLowerCase() === originalPair.word) || { en: originalPair.word, vn: "", syn: "—", ipa: "—" };
+                if (selectedDef === originalPair.definition) { matchingScore++; detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; } 
+                else { detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true; updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn); container.appendChild(matchCard);
+        renderMCQSection("🧩 PART 4: Phrases & Idioms", part4Items, part1Items.length+part2Items.length+1);
+        updateTotalScore();
+    }
+    function updateTotalScore() { const totalMatchScore = matchingSubmitted ? matchingScore : 0; const totalCorrect = mcqCorrect + totalMatchScore; document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`; }
+    function resetFullQuiz() { part1Items.forEach(i => i.answered = false); part2Items.forEach(i => i.answered = false); part4Items.forEach(i => i.answered = false); mcqCorrect = 0; matchingSelections.fill(""); matchingSubmitted = false; matchingScore = 0; renderQuiz(); }
+    renderQuiz();
+    document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
